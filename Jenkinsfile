@@ -15,20 +15,20 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh  "docker build -t %IMAGE_NAME% ."
+                sh  "docker build -t $IMAGE_NAME."
             }
         }
 
         stage('Stop Old Container') {
             steps {
-                sh  "docker stop %CONTAINER_NAME% || exit 0"
-                sh  "docker rm %CONTAINER_NAME% || exit 0"
+                sh  "docker stop $CONTAINER_NAME || exit 0"
+                sh  "docker rm $CONTAINER_NAME || exit 0"
             }
         }
 
         stage('Run New Container') {
             steps {
-                sh  "docker run -d -p 8080:8080 --name %CONTAINER_NAME% %IMAGE_NAME%"
+                sh  "docker run -d -p 8080:8080 --name %CONTAINER_NAME% $IMAGE_NAME"
             }
         }
     }
